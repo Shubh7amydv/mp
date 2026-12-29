@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments & Secrets
+.env
+.env.local
+.venv/
+venv/
+ENV/
+env/
+.test_venv/
+
+# Local Storage, Indexes & Uploaded Documents
+storage/indexes/*.faiss
+storage/indexes/chunks_map.json
+!storage/indexes/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/metadata/*.db
+storage/metadata/*.sqlite
+!storage/metadata/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+
+# Experiment artifacts & temporary data
+experiments/results/*.jsonl
+!experiments/results/.gitkeep
+experiments/plots/*.png
+!experiments/plots/.gitkeep
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Operating System & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

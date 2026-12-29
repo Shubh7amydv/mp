@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EvidenceGuard: Evidence-Grounded RAG System with Claim-Level Hallucination Detection, Citation Grounding, and Evidence-Aware Abstention.">
+  <title>EvidenceGuard | Evidence-Grounded RAG & Hallucination Verifier</title>
+  <!-- Google Fonts: Outfit, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Ambient Gradient Glow Elements -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">EVIDENCE<span>GUARD</span></h1>
+          <p class="brand-subtitle">Evidence-Grounded RAG with Claim-Level Hallucination Detection</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist" aria-label="Main Navigation">
+        <button id="nav-btn-lab" class="nav-tab active" role="tab" aria-selected="true" data-tab="tab-lab">
+          <span class="tab-icon">🔬</span> Verification Lab
+        </button>
+        <button id="nav-btn-compare" class="nav-tab" role="tab" aria-selected="false" data-tab="tab-compare">
+          <span class="tab-icon">⚖️</span> Baseline Comparison
+        </button>
+        <button id="nav-btn-corpus" class="nav-tab" role="tab" aria-selected="false" data-tab="tab-corpus">
+          <span class="tab-icon">📚</span> Corpus & Ingestion
+        </button>
+        <button id="nav-btn-arch" class="nav-tab" role="tab" aria-selected="false" data-tab="tab-arch">
+          <span class="tab-icon">⚡</span> Architecture Flow
+        </button>
+      </nav>
+
+      <!-- System Status Indicator & API Link -->
+      <div class="header-actions">
+        <a href="/docs" target="_blank" class="api-docs-link" title="Open Swagger OpenAPI Documentation">
+          <span>API Docs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <div class="status-indicator" id="system-status-indicator">
+          <span class="status-pulse"></span>
+          <span class="status-text" id="system-status-text">Connecting...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: LIVE VERIFICATION LAB               -->
+    <!-- ========================================== -->
+    <section id="tab-lab" class="tab-content active" role="tabpanel">
+      <!-- Query Control Panel -->
+      <div class="glass-card query-control-card">
+        <div class="card-header">
+          <div class="header-title-wrap">
+            <span class="section-tag">GROUNDED QUERY LAB</span>
+            <h2 class="card-title">Ask Factual Query with Claim-Level Audit</h2>
+          </div>
+          <div class="preset-pills-wrap">
+            <span class="preset-label">Preset Scenarios:</span>
+            <button class="preset-pill" data-query="What was the overall response rate and median progression-free survival for BH-402 in Cohort A?">BioHealth Trial (Factual)</button>
+            <button class="preset-pill" data-query="What are the primary indications and strict renal contraindications for Metformin?">Metformin Rx & Renal</button>
+            <button class="preset-pill" data-query="Is Metformin approved to treat type 1 diabetes and can it be prescribed to patients with an eGFR below 20 mL/min?">Metformin (Adversarial)</button>
+            <button class="preset-pill" data-query="When was the James Webb Space Telescope launched and what is its orbital position?">JWST Launch & Orbit</button>
+            <button class="preset-pill" data-query="Which AI practices are strictly prohibited under the European Union AI Act?">EU AI Act Prohibitions</button>
+            <button class="preset-pill" data-query="What is the speed of sound on Mars according to the James Webb Space Telescope?">Out-of-Domain Abstention</button>
+          </div>
+        </div>
+
+        <form id="rag-query-form" class="query-form">
+          <div class="input-row">
+            <div class="input-wrapper">
+              <input type="text" id="query-input" class="query-input" placeholder="Enter a factual question or test an adversarial claim against the corpus..." required autocomplete="off">
+            </div>
+            <button type="submit" id="btn-submit-query" class="btn-primary">
+              <span class="btn-text">Audit & Generate</span>
+              <span class="spinner" id="query-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Parameter Controls Sub-row -->
+          <div class="control-subrow">
+            <div class="param-group">
+              <label for="provider-select">Generator:</label>
+              <select id="provider-select" class="form-select">
+                <option value="extractive" selected>Extractive Grounded (Offline, Zero-API)</option>
+                <option value="ollama">Local Ollama (llama3.2)</option>
+                <option value="openai">OpenAI (gpt-4o-mini)</option>
+              </select>
+            </div>
+
+            <div class="param-group">
+              <label for="top-k-slider">Top-K Passages: <span id="top-k-val" class="highlight-val">5</span></label>
+              <input type="range" id="top-k-slider" min="1" max="10" value="5" class="range-slider">
+            </div>
+
+            <div class="toggle-group">
+              <label class="toggle-label" title="Enable sentence and proposition decomposition with NLI verification">
+                <input type="checkbox" id="toggle-verify" checked>
+                <span class="toggle-slider"></span>
+                <span>NLI Verification</span>
+              </label>
+              <label class="toggle-label" title="Enable Evidence-Aware Abstention when support is low or claims are contradicted">
+                <input type="checkbox" id="toggle-abstain" checked>
+                <span class="toggle-slider"></span>
+                <span>Abstention Guard</span>
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Live Results Stage (Hidden until query submitted) -->
+      <div id="results-stage" class="results-stage hidden">
+        
+        <!-- Decision & Reliability Verdict Banner -->
+        <div id="verdict-banner" class="verdict-banner">
+          <div class="verdict-icon" id="verdict-icon">✓</div>
+          <div class="verdict-info">
+            <div class="verdict-title-row">
+              <h3 class="verdict-title" id="verdict-title">VERIFIED & GROUNDED</h3>
+              <span class="verdict-badge" id="verdict-badge">100% Supported</span>
+            </div>
+            <p class="verdict-desc" id="verdict-desc">All atomic assertions are strictly entailed by indexed document passages.</p>
+          </div>
+          <div class="verdict-metrics">
+            <div class="v-metric">
+              <span class="v-metric-label">Support Ratio</span>
+              <span class="v-metric-val" id="v-support-ratio">1.00</span>
+            </div>
+            <div class="v-metric">
+              <span class="v-metric-label">Total Latency</span>
+              <span class="v-metric-val" id="v-total-latency">14 ms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latency Breakdown Telemetry Ribbon -->
+        <div class="metric-ribbon">
+          <div class="metric-card">
+            <span class="metric-label">DENSE RETRIEVAL</span>
+            <span class="metric-num" id="lat-retrieval">-- ms</span>
+            <span class="metric-sub">FAISS IndexFlatIP</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">GENERATION</span>
+            <span class="metric-num" id="lat-generation">-- ms</span>
+            <span class="metric-sub" id="lbl-gen-provider">Extractive</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">NLI VERIFICATION</span>
+            <span class="metric-num" id="lat-verification">-- ms</span>
+            <span class="metric-sub" id="lbl-ver-model">DeBERTa-v3</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">END-TO-END</span>
+            <span class="metric-num highlight-accent" id="lat-total">-- ms</span>
+            <span class="metric-sub">Full Pipeline</span>
+          </div>
+        </div>
+
+        <!-- Synthesized Answer Card with Citation Highlights -->
+        <div class="glass-card answer-card">
+          <div class="card-header">
+            <div class="header-title-wrap">
+              <span class="section-tag">SYNTHESIZED GROUNDED ANSWER</span>
+              <h3 class="card-title">Audited Response with Passage Anchors</h3>
+            </div>
+            <div class="copy-action-wrap">
+              <button id="btn-copy-answer" class="btn-secondary" title="Copy answer to clipboard">Copy Answer</button>
+            </div>
+          </div>
+          <div class="answer-body" id="answer-content">
+            <!-- Answer text populated here -->
+          </div>
+          <div id="answer-warnings-container" class="answer-warnings hidden"></div>
+        </div>
+
+        <!-- Atomic Claims Breakdown Table -->
+        <div class="glass-card claims-card">
+          <div class="card-header">
+            <div class="header-title-wrap">
+              <span class="section-tag">CLAIM-LEVEL VERIFICATION AUDIT</span>
+              <h3 class="card-title">Decomposed Atomic Propositions (<span id="claims-count">0</span> Claims)</h3>
+            </div>
+            <div class="claims-legend">
+              <span class="legend-item"><span class="legend-dot supported"></span> Supported</span>
+              <span class="legend-item"><span class="legend-dot contradicted"></span> Contradicted</span>
+              <span class="legend-item"><span class="legend-dot insufficient"></span> Insufficient</span>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="claims-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th>Atomic Proposition (Claim)</th>
+                  <th style="width: 140px;">Verification Status</th>
+                  <th style="width: 130px;">Confidence</th>
+                  <th style="width: 160px;">Matched Evidence</th>
+                  <th style="width: 180px;">NLI Probabilities</th>
+                </tr>
+              </thead>
+              <tbody id="claims-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Retrieved Passages Section -->
+        <div class="glass-card evidence-card">
+          <div class="card-header">
+            <div class="header-title-wrap">
+              <span class="section-tag">RETRIEVED SOURCE PASSAGES</span>
+              <h3 class="card-title">Context Passages Anchored in Index (<span id="evidence-count">0</span> Passages)</h3>
+            </div>
+          </div>
+          <div class="evidence-grid" id="evidence-container">
+            <!-- Dynamically populated cards -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: BASELINE COMPARISON                 -->
+    <!-- ========================================== -->
+    <section id="tab-compare" class="tab-content" role="tabpanel">
+      <div class="glass-card compare-intro-card">
+        <div class="card-header">
+          <div class="header-title-wrap">
+            <span class="section-tag">EXPERIMENT BENCHMARK</span>
+            <h2 class="card-title">Side-by-Side: Conventional RAG vs EvidenceGuard</h2>
+          </div>
+          <button id="btn-run-compare" class="btn-primary">
+            <span class="btn-text">Execute Side-by-Side Run</span>
+            <span class="spinner" id="compare-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="compare-desc">
+          Evaluates the identical query and retrieved passages under two distinct paradigms:
+          <strong>Condition B (Conventional RAG)</strong> which emits candidate text without proposition audits, and 
+          <strong>Condition D (EvidenceGuard)</strong> which applies atomic claim decomposition, NLI verification, and evidence-aware abstention.
+        </p>
+        <div class="compare-input-wrap">
+          <input type="text" id="compare-query-input" class="query-input" placeholder="Enter query for side-by-side comparison..." value="Is Metformin approved to treat type 1 diabetes and can it be prescribed to patients with an eGFR below 20 mL/min?">
+        </div>
+      </div>
+
+      <!-- Comparison Split View -->
+      <div id="compare-results-stage" class="compare-grid hidden">
+        <!-- Left: Conventional RAG -->
+        <div class="glass-card baseline-card">
+          <div class="card-header">
+            <div class="header-title-wrap">
+              <span class="section-tag tag-baseline">CONDITION B: UNVERIFIED BASELINE</span>
+              <h3 class="card-title">Standard Conventional RAG</h3>
+            </div>
+            <span class="badge-pill pill-warning">No Claim Audit</span>
+          </div>
+          <div class="baseline-metric-row">
+            <div class="comp-metric">
+              <span class="comp-lbl">Latency</span>
+              <span class="comp-val" id="comp-base-latency">-- ms</span>
+            </div>
+            <div class="comp-metric">
+              <span class="comp-lbl">Hallucination Risk</span>
+              <span class="comp-val highlight-danger">Unchecked</span>
+            </div>
+            <div class="comp-metric">
+              <span class="comp-lbl">Abstention</span>
+              <span class="comp-val">Disabled</span>
+            </div>
+          </div>
+          <div class="compare-answer-box" id="comp-base-answer">
+            <!-- Unverified Answer -->
+          </div>
+        </div>
+
+        <!-- Right: EvidenceGuard -->
+        <div class="glass-card verified-card">
+          <div class="card-header">
+            <div class="header-title-wrap">
+              <span class="section-tag tag-verified">CONDITION D: EVIDENCEGUARD</span>
+              <h3 class="card-title">Verified RAG with Abstention</h3>
+            </div>
+            <span class="badge-pill pill-success" id="comp-ver-status-badge">Audited</span>
+          </div>
+          <div class="baseline-metric-row">
+            <div class="comp-metric">
+              <span class="comp-lbl">Latency</span>
+              <span class="comp-val" id="comp-ver-latency">-- ms</span>
+            </div>
+            <div class="comp-metric">
+              <span class="comp-lbl">Supported Claims</span>
+              <span class="comp-val highlight-success" id="comp-ver-supported">--%</span>
+            </div>
+            <div class="comp-metric">
+              <span class="comp-lbl">Abstention Policy</span>
+              <span class="comp-val" id="comp-ver-abstention">Active</span>
+            </div>
+          </div>
+          <div class="compare-answer-box" id="comp-ver-answer">
+            <!-- Verified Answer -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: CORPUS & INGESTION                  -->
+    <!-- ========================================== -->
+    <section id="tab-corpus" class="tab-content" role="tabpanel">
+      <!-- Upload & Management Card -->
+      <div class="glass-card upload-card">
+        <div class="card-header">
+          <div class="header-title-wrap">
+            <span class="section-tag">KNOWLEDGE BASE</span>
+            <h2 class="card-title">Document Ingestion & FAISS Vector Index</h2>
+          </div>
+          <div class="header-btns">
+            <button id="btn-seed-sample" class="btn-secondary" title="Auto-index all curated benchmark files from data/sample/">
+              <span class="btn-text">Seed Reference Corpora</span>
+              <span class="spinner" id="seed-spinner" aria-hidden="true"></span>
+            </button>
+            <button id="btn-refresh-docs" class="btn-secondary">Refresh</button>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div class="drop-zone" id="document-drop-zone">
+          <div class="drop-icon">📄</div>
+          <p class="drop-title">Drag & drop research documents here, or <span class="drop-browse">browse files</span></p>
+          <p class="drop-subtitle">Supported formats: PDF, TXT, Markdown (.md), DOCX (Max 25 MB)</p>
+          <input type="file" id="file-upload-input" multiple accept=".pdf,.txt,.md,.docx" style="display: none;">
+        </div>
+
+        <!-- Upload Progress & Status Alert -->
+        <div id="upload-status-alert" class="status-alert hidden"></div>
+
+        <!-- Indexed Documents Table -->
+        <div class="table-section-wrap">
+          <div class="table-header-row">
+            <h3 class="subcard-title">Indexed Documents (<span id="corpus-doc-count">0</span>)</h3>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="docs-table">
+              <thead>
+                <tr>
+                  <th>Filename</th>
+                  <th>Format</th>
+                  <th>Size</th>
+                  <th>Pages</th>
+                  <th>Chunks</th>
+                  <th>Indexed At</th>
+                  <th style="width: 100px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="docs-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: ARCHITECTURE FLOW                   -->
+    <!-- ========================================== -->
+    <section id="tab-arch" class="tab-content" role="tabpanel">
+      <div class="glass-card arch-card">
+        <div class="card-header">
+          <div class="header-title-wrap">
+            <span class="section-tag">SYSTEM BLUEPRINT</span>
+            <h2 class="card-title">5-Phase Evidence-Grounded Pipeline Architecture</h2>
+          </div>
+        </div>
+
+        <div class="arch-flow-diagram">
+          <!-- Phase 1 -->
+          <div class="arch-node">
+            <div class="node-number">01</div>
+            <div class="node-content">
+              <h3 class="node-title">Document Ingestion & Chunking</h3>
+              <p class="node-desc">MIME check, magic bytes verification, token-budgeted chunking (500 chars, 80 overlap), and SHA-256 deduplication.</p>
+              <div class="node-tags"><span>PyMuPDF</span><span>python-docx</span><span>SQLite Metadata</span></div>
+            </div>
+          </div>
+          <div class="arch-arrow">➔</div>
+
+          <!-- Phase 2 -->
+          <div class="arch-node">
+            <div class="node-number">02</div>
+            <div class="node-content">
+              <h3 class="node-title">Dense Vector Indexing</h3>
+              <p class="node-desc">Encodes passages with all-MiniLM-L6-v2 (384 dimensions) and builds an exact cosine IndexFlatIP FAISS index.</p>
+              <div class="node-tags"><span>SentenceTransformers</span><span>FAISS CPU</span><span>L2 Normalization</span></div>
+            </div>
+          </div>
+          <div class="arch-arrow">➔</div>
+
+          <!-- Phase 3 -->
+          <div class="arch-node">
+            <div class="node-number">03</div>
+            <div class="node-content">
+              <h3 class="node-title">Citation-Anchored Generation</h3>
+              <p class="node-desc">Guarded generation with strict boundary tags &lt;evidence id="E#"&gt; preventing indirect prompt injection.</p>
+              <div class="node-tags"><span>Extractive Fallback</span><span>Ollama Llama3</span><span>OpenAI Mini</span></div>
+            </div>
+          </div>
+          <div class="arch-arrow">➔</div>
+
+          <!-- Phase 4 -->
+          <div class="arch-node">
+            <div class="node-number">04</div>
+            <div class="node-content">
+              <h3 class="node-title">Atomic Claim Decomposition</h3>
+              <p class="node-desc">Clausal segmentation extracts atomic factual propositions and aligns candidate claims to evidence passages.</p>
+              <div class="node-tags"><span>Sentence Slicer</span><span>Proposition Parser</span><span>Evidence Matcher</span></div>
+            </div>
+          </div>
+          <div class="arch-arrow">➔</div>
+
+          <!-- Phase 5 -->
+          <div class="arch-node highlight-node">
+            <div class="node-number">05</div>
+            <div class="node-content">
+              <h3 class="node-title">NLI Verification & Abstention</h3>
+              <p class="node-desc">Evaluates entailment, contradiction, and neutrality; abstains if support ratio &lt; 0.50 or contradictions are detected.</p>
+              <div class="node-tags"><span>DeBERTa-v3 NLI</span><span>Abstention Policy</span><span>Calibrated Thresholds</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Specification Grid -->
+        <div class="spec-section">
+          <h3 class="subcard-title">Active System Configuration & Runtime Parameters</h3>
+          <div class="spec-grid" id="spec-grid">
+            <div class="spec-item">
+              <span class="spec-lbl">Host Architecture</span>
+              <span class="spec-val">Apple Silicon arm64 (macOS)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">Dense Embedding Model</span>
+              <span class="spec-val" id="spec-emb-model">sentence-transformers/all-MiniLM-L6-v2</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">NLI Verifier Model</span>
+              <span class="spec-val" id="spec-nli-model">cross-encoder/nli-deberta-v3-xsmall</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">Vector Index Type</span>
+              <span class="spec-val">FAISS IndexFlatIP (Cosine)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">Default Generation Provider</span>
+              <span class="spec-val">Extractive Grounded (Zero-API Offline)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">Abstention Support Threshold</span>
+              <span class="spec-val" id="spec-abs-thresh">&tau; = 0.50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Document Chunks Modal Dialog -->
+  <dialog id="chunks-modal" class="modal-dialog">
+    <div class="modal-content glass-card">
+      <div class="card-header">
+        <div class="header-title-wrap">
+          <span class="section-tag">CHUNKS INSPECTOR</span>
+          <h3 class="card-title" id="modal-doc-title">Document Chunks</h3>
+        </div>
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-chunks-container">
+        <!-- Chunks populated dynamically -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Application Logic -->
+  <script src="/static/app.js"></script>
+</body>
+</html>

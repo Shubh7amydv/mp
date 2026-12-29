@@ -1,0 +1,16 @@
+Metformin Hydrochloride Clinical Monograph
+Document Identifier: MONO-MET-2025-01
+Classification: Biguanide Antihyperglycaemic Agent
+Primary Target Indication: Type 2 Diabetes Mellitus
+
+1. Clinical Indications & Mechanism of Action
+Metformin hydrochloride is a biguanide antihyperglycaemic agent indicated as the foundational first-line pharmacotherapy for the management of type 2 diabetes mellitus in adult and paediatric patients aged 10 and older. Metformin exerts its primary therapeutic effect by decreasing hepatic glucose production (gluconeogenesis) and improving peripheral insulin sensitivity. Unlike sulfonylureas or exogenous insulin, metformin monotherapy does not stimulate pancreatic insulin secretion and therefore carries an exceptionally low risk of hypoglycaemia.
+
+2. Renal Contraindications & Dosing Thresholds
+Contraindications are critical and strictly defined: Metformin is strictly contraindicated in patients with severe renal impairment, defined as an estimated glomerular filtration rate (eGFR) below 30 mL/min/1.73m2, due to the markedly elevated risk of metformin-associated lactic acidosis (MALA). Initiation is not recommended for an eGFR between 30 and 45 mL/min/1.73m2. If an established patient's eGFR falls below 45 mL/min/1.73m2, the maximum recommended daily dose must be reduced to 1000 mg, with renal function monitored every three months.
+
+3. Acute Precautions & Withholding Guidelines
+Metformin must be promptly withheld in clinical situations associated with acute metabolic acidosis, severe hypoxaemia, sepsis, acute cardiovascular collapse, or hypoperfusion. In patients undergoing radiologic studies with intravascular iodinated contrast agents, metformin must be discontinued at the time of or prior to the procedure and withheld for at least 48 hours subsequent to the procedure, restarting only after renal function has been re-evaluated and confirmed stable.
+
+4. Unapproved Indications & Safety Profile
+Metformin is not approved or indicated for the management of type 1 diabetes mellitus or acute diabetic ketoacidosis. Common adverse reactions include transient gastrointestinal disturbances such as nausea, diarrhoea, and abdominal cramping in approximately 20% to 30% of patients, which can be mitigated through slow titration and administration with meals.

@@ -1,0 +1,19 @@
+Neural Information Retrieval: ColBERTv2 and Effective Residual Compression
+Document Identifier: RES-STANFORD-IR-2023
+Domain: Neural Search & Late Interaction Retrieval
+Authors: Stanford NLP & Collaborative IR Labs
+
+1. Limitations of Dense Dual-Encoders
+Standard dense dual-encoders (e.g. DPR, Contriever, MiniLM) condense entire multi-paragraph documents into a single fixed-dimensional vector representation. While computationally efficient, this single-vector bottleneck suffers from loss of fine-grained lexical details, fails on multi-entity queries, and struggles to retain exact numeric figures or technical terminology during dense retrieval.
+
+2. Architecture of Late Interaction (ColBERT)
+ColBERT addresses the bottleneck by tokenizing queries and documents into bags of contextualized multi-vector embeddings. During retrieval, rather than computing a single inner product, ColBERT performs late interaction via the MaxSim operator: for every query token embedding, it finds the maximum cosine similarity across all document token embeddings and sums these maximums:
+Score(Q, D) = Sum_{q in Q} Max_{d in D} (E_q dot E_d)
+This preserves token-level nuances while allowing pre-computation of offline document token matrices.
+
+3. ColBERTv2 Residual Compression & Centroid Indexing
+Original ColBERT suffered from prohibitive storage requirements, demanding hundreds of gigabytes for medium-scale web corpora. ColBERTv2 solves this through residual compression:
+- Vector Quantization via Centroids: Token embeddings are partitioned into clusters around learned centroids.
+- Residual Encoding: For each token vector, the system stores only its closest centroid index and a low-bit quantized residual vector (e.g., 1-bit or 2-bit per dimension).
+- Storage Footprint: Residual compression reduces memory and disk requirements by 6x to 10x while maintaining 99.5% of full-precision retrieval quality on BEIR benchmarks.
+ColBERTv2 achieves millisecond retrieval latency through centroid-pruned search while outperforming BM25, SPLADE, and single-vector dense bi-encoders on out-of-domain retrieval tasks.

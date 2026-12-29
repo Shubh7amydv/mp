@@ -1,0 +1,27 @@
+European Union Artificial Intelligence Act (Regulation EU 2024/1689)
+Document Identifier: EU-REG-AI-2024-1689
+Domain: Artificial Intelligence Legal & Regulatory Compliance
+Jurisdiction: European Union & Single Market
+
+1. Regulatory Scope & Risk-Tiered Taxonomy
+Regulation (EU) 2024/1689 establishes a comprehensive harmonized legal framework for the development, deployment, and utilization of artificial intelligence across the European Union. The regulation enforces a strict risk-based classification system dividing AI applications into four distinct categories:
+- Unacceptable Risk: Practices posing clear threats to safety, fundamental rights, and human dignity are strictly prohibited.
+- High Risk: Applications in critical infrastructure, medical devices, educational admissions, recruiting, biometric identification, and law enforcement.
+- Specific Transparency Risk: Systems such as chatbots, emotion recognition, and deepfakes requiring clear disclosure to end users.
+- Minimal or Low Risk: Unconstrained applications including AI-enabled video games or spam filters.
+
+2. Prohibited AI Practices (Article 5)
+Article 5 categorically outlaws the following AI systems:
+- Subliminal techniques beyond human consciousness or intentionally manipulative methods resulting in psychological or physical harm.
+- Exploitation of vulnerabilities based on age, disability, or specific socio-economic situations.
+- Social scoring systems by public authorities or private entities evaluating trustworthiness over time.
+- Real-time remote biometric identification in publicly accessible spaces by law enforcement, subject only to narrowly circumscribed judicial exceptions.
+- Untargeted web or CCTV scraping to construct or expand facial recognition databases.
+
+3. Mandatory Conformity Requirements for High-Risk Systems
+High-risk AI providers must comply with strict governance mandates prior to CE marking and EU market release:
+- Continuous risk management systems covering entire product lifecycles.
+- High-quality training, validation, and testing datasets vetted for statistical bias and representativeness.
+- Comprehensive technical documentation and automatic logging of operational parameters.
+- Built-in interpretability and human oversight interfaces enabling human intervention or override.
+- Cybersecurity, accuracy, and robustness standards commensurate with intended use.

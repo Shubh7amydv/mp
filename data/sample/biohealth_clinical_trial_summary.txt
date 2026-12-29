@@ -1,0 +1,16 @@
+BioHealth Therapeutics: Clinical Study Summary Report
+Document Identifier: BHT-CLIN-2025-04
+Product Candidate: BH-402 (Oral Pan-Kinase Inhibitor)
+Target Indication: Metastatic Non-Small Cell Lung Cancer (NSCLC) with EGFR T790M Mutation
+
+1. Executive Summary & Study Design
+This Phase 2 open-label, multicenter clinical study evaluated the efficacy, safety, and pharmacokinetics of oral BH-402 in patients with advanced metastatic non-small cell lung cancer who progressed following prior first-line tyrosine kinase inhibitor therapy. The trial enrolled 120 patients across six medical centers in North America and Europe between January 2024 and December 2024. Patients were stratified into two dosing cohorts: Cohort A received 50mg orally once daily, and Cohort B received 75mg orally once daily.
+
+2. Efficacy Endpoints & Response Rates
+The primary endpoint was confirmed Objective Response Rate (ORR) assessed according to RECIST 1.1 criteria. In Cohort A (50mg daily dose, n=72), BH-402 achieved an overall response rate of 58.4%, with complete response observed in 4.2% of patients and partial response observed in 54.2% of patients. Median progression-free survival (mPFS) was 11.8 months in Cohort A. In Cohort B (75mg daily dose, n=48), the overall response rate was 62.5%, but treatment discontinuations due to adverse events occurred in 18.8% of participants.
+
+3. Safety & Toxicity Profile
+BH-402 demonstrated a manageable safety profile at the 50mg daily dose. The most common treatment-related adverse events across all grades included mild diarrhea (34.2%), low-grade rash (28.3%), and elevated transaminases (16.7%). Importantly, no grade 4 toxicities were observed during the 24-week follow-up period in Cohort A. Interstitial lung disease (ILD) was reported in 1 patient (0.8%) and resolved completely upon drug discontinuation.
+
+4. Regulatory & Clinical Conclusion
+The study steering committee concluded that the 50mg daily dose offers an optimal therapeutic index with an overall response rate of 58.4% and an acceptable toxicity profile. A global randomized Phase 3 confirmatory study comparing BH-402 against platinum-doublet chemotherapy is planned to initiate in Q3 2025.

@@ -1,0 +1,21 @@
+NASA & ESA Astrophysics: James Webb Space Telescope (JWST) Mission Overview
+Document Identifier: NASA-JWST-SPEC-2024
+Mission Class: Flagship Space Observatory
+Primary Domain: Infrared Astronomy & Deep Space Exploration
+
+1. Launch Details & International Partnership
+The James Webb Space Telescope (JWST) was successfully launched on 25 December 2021 aboard an Ariane 5 rocket from the Guiana Space Centre in Kourou, French Guiana. The mission is led by NASA in an international collaborative partnership with the European Space Agency (ESA) and the Canadian Space Agency (CSA). JWST represents the scientific successor to the Hubble Space Telescope, designed to observe the earliest galaxies formed after the Big Bang.
+
+2. Orbital Coordinates & Lagrange Point 2
+The observatory operates in a wide halo orbit around the second Sun-Earth Lagrange point (L2), situated approximately 1.5 million kilometres (930,000 miles) from Earth in the anti-solar direction. This orbital vantage provides an unobstructed view of the deep universe and permits uninterrupted thermal shielding against solar, terrestrial, and lunar infrared radiation.
+
+3. Optical Architecture & Primary Mirror
+JWST features a primary mirror spanning 6.5 metres (21.3 feet) in diameter, delivering more than six times the light-collecting area of Hubble. The mirror consists of 18 hexagonal segments constructed from lightweight, thermally stable beryllium, each coated with a 100-nanometre microscopically thin layer of vaporized gold and protected by silicon dioxide.
+
+4. Science Instrumentation Suite & Cryogenic Sunshield
+The scientific payload comprises four instruments:
+- NIRCam (Near-Infrared Camera): Primary imager covering 0.6 to 5 microns.
+- NIRSpec (Near-Infrared Spectrograph): High-throughput multi-object spectrograph capable of monitoring 100 galaxies simultaneously.
+- MIRI (Mid-Infrared Instrument): Imager and spectrograph cooled to under 7 Kelvin using a closed-cycle helium loop cryocooler.
+- FGS/NIRISS (Fine Guidance Sensor and Near-Infrared Imager/Slitless Spectrograph).
+A five-layer Kapton polyimide sunshield the size of a tennis court maintains the cold telescope side below 50 Kelvin (-223 degrees Celsius).
