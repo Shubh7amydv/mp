@@ -18,6 +18,15 @@ class EmbeddingEngine:
         self._init_model()
 
     def _init_model(self) -> None:
+        if settings.EMBEDDING_PROVIDER == "fallback":
+            logger.info(
+                "Embedding provider configured as 'fallback'. "
+                "Skipping neural embedding model and using deterministic hashing vectorizer."
+            )
+            self.using_fallback = True
+            self.dimension = 384
+            return
+
         try:
             from sentence_transformers import SentenceTransformer
             logger.info(f"Loading embedding model: {self.model_name}")

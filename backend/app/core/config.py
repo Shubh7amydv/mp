@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     ALLOWED_EXTENSIONS: list[str] = Field(default_factory=lambda: [".pdf", ".txt", ".md", ".docx"])
 
     # Retrieval & Vector Store
+    EMBEDDING_PROVIDER: Literal["sentence_transformers", "fallback"] = Field(
+        default="sentence_transformers",
+        description="Use neural sentence-transformers or lightweight deterministic hashing fallback"
+    )
     EMBEDDING_MODEL: str = Field(default="sentence-transformers/all-MiniLM-L6-v2")
     VECTOR_STORE_TYPE: Literal["faiss", "numpy"] = Field(default="faiss")
     TOP_K: int = Field(default=5, description="Default number of passages to retrieve")

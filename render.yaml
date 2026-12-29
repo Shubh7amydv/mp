@@ -3,7 +3,7 @@ services:
     name: evidenceguard
     runtime: python
     plan: free
-    buildCommand: pip install --upgrade pip && pip install --extra-index-url https://download.pytorch.org/whl/cpu -r backend/requirements.txt
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements-render.txt
     startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
@@ -11,10 +11,12 @@ services:
         value: production
       - key: PYTHON_VERSION
         value: "3.11.11"
+      - key: EMBEDDING_PROVIDER
+        value: fallback
       - key: GENERATION_PROVIDER
         value: extractive
       - key: VERIFIER_MODE
-        value: hybrid
+        value: fallback
       - key: ENABLE_VERIFICATION
         value: "true"
       - key: ENABLE_ABSTENTION
